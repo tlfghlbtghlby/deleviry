@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تطبيق الزبون</title><link rel="stylesheet" href="style.css"></head>
+<body style="--c:#1e40af;--c2:#0b1f5c">
+<h1>تطبيق الزبون</h1><p class="sub">تتبع الطلب وتأكيد الموعد · أندرويد</p>
+<div class="grid">
+<figure><figcaption>الدخول برقم الهاتف</figcaption><div class="phone"><div class="top">تطبيق الزبون<small>تتبّع طلبك</small></div><div class="body"><div class="field">رقم الهاتف</div><div class="btn">أرسل رمز الدخول</div><div class="field">رمز الدخول</div><div class="btn">دخول</div></div></div></figure>
+<figure><figcaption>طلباتي</figcaption><div class="phone"><div class="top">طلباتي</div><div class="body"><div class="row"><div>متجر النور · 10482<small>45,000 دينار</small></div><span class="tag y">في الطريق</span></div><div class="row"><div>بيت العطور · 10390<small>30,000 دينار</small></div><span class="tag g">تم التسليم</span></div></div></div></figure>
+<figure><figcaption>تتبع الطلب</figcaption><div class="phone"><div class="top">طلبك من متجر النور<small>رقم 10482</small></div><div class="body"><div class="card"><div class="steps"><div>✅ استلمناه من المتجر</div><div>🔵 المندوب في الطريق إليك</div><div>⚪ التسليم</div></div></div><div class="card">المبلغ المطلوب<b style="display:block;font-size:20px">45,000 دينار</b><small>رمز التسليم: 4821 · أعطه للمندوب عند الاستلام فقط</small></div><div class="btns"><div class="btn">أنا موجود</div><div class="btn alt">غيّر الموعد</div></div><div class="btn alt">أرسل موقعي</div></div></div></figure>
+<figure><figcaption>تأكيد الموعد</figcaption><div class="phone"><div class="top">متى يناسبك؟</div><div class="body"><div class="row"><div>اليوم 4 - 7 مساءً<small></small></div></div><div class="row"><div>غداً صباحاً<small></small></div></div><div class="row"><div>غداً مساءً<small></small></div></div><div class="field">ملاحظة للمندوب</div><div class="btn">تأكيد</div></div></div></figure>
+<figure><figcaption>بعد التسليم</figcaption><div class="phone"><div class="top">وصل طلبك</div><div class="body"><div class="card">قيّم المندوب<br><span style="font-size:28px">★★★★★</span></div><div class="field">رأيك</div><div class="btn">إرسال</div><div class="btn alt">لدي مشكلة</div></div></div></figure>
+</div>
+<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}h1,.sub{display:none}.grid{display:block}
+figure{display:none;position:absolute;top:8px;left:50%;margin:0 0 0 -160px;transform-origin:top center}figure.cur{display:block}figcaption{display:none}
+.bar{position:fixed;bottom:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#0b1f5c;color:#fff;font:700 14px sans-serif;direction:rtl}
+.bar button{background:#c9a227;color:#0b1f5c;border:0;border-radius:12px;padding:10px 18px;font:700 14px sans-serif}</style>
+<div class="bar"><button id="n">التالي ‹</button><span id="c"></span><button id="p">› السابق</button></div>
+<script>var f=[].slice.call(document.querySelectorAll('figure')),i=0;
+function fit(){var s=Math.min(innerWidth/330,(innerHeight-72)/672);f.forEach(function(x){x.style.transform='scale('+s+')'})}
+function show(k){i=(k+f.length)%f.length;f.forEach(function(x,j){x.classList.toggle('cur',j==i)});document.getElementById('c').textContent=f[i].querySelector('figcaption').textContent+'  '+(i+1)+'/'+f.length}
+document.getElementById('n').onclick=function(){show(i+1)};document.getElementById('p').onclick=function(){show(i-1)};
+var x0;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)show(i+(d<0?1:-1))});
+addEventListener('resize',fit);fit();show(0);</script></body></html>

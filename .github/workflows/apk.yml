@@ -1,0 +1,32 @@
+name: build-apk
+on:
+  push:
+    paths: ['android/**','.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.7'}
+      - name: Build all five apps
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - name: Collect APKs
+        run: |
+          mkdir out
+          for f in merchant courier hub admin track; do cp android/app/build/outputs/apk/$f/debug/app-$f-debug.apk out/deleviry-$f.apk; done
+      - uses: actions/upload-artifact@v4
+        with: {name: deleviry-apks, path: out/*.apk}
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: design-latest
+          name: Design APKs (latest)
+          prerelease: true
+          files: out/*.apk

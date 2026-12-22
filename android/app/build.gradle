@@ -1,0 +1,15 @@
+plugins{id 'com.android.application'}
+android{
+    namespace 'com.deleviry.app'
+    compileSdk 34
+    defaultConfig{minSdk 24;targetSdk 34;versionCode 1;versionName '0.1-design'}
+    flavorDimensions 'app'
+    productFlavors{
+        merchant{dimension 'app'; applicationId 'com.deleviry.merchant'; resValue 'string','app_name','تطبيق التاجر'}
+        courier{dimension 'app'; applicationId 'com.deleviry.courier'; resValue 'string','app_name','تطبيق المندوب'}
+        hub{dimension 'app'; applicationId 'com.deleviry.hub'; resValue 'string','app_name','المخزن والنقل'}
+        admin{dimension 'app'; applicationId 'com.deleviry.admin'; resValue 'string','app_name','إدارة التوصيل'}
+        track{dimension 'app'; applicationId 'com.deleviry.track'; resValue 'string','app_name','تطبيق الزبون'}
+    }
+    compileOptions{sourceCompatibility JavaVersion.VERSION_17;targetCompatibility JavaVersion.VERSION_17}
+}
