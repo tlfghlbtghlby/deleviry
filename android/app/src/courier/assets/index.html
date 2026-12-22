@@ -15,14 +15,22 @@
 <figure><figcaption>العهدة</figcaption><div class="phone"><div class="top">عهدتي</div><div class="body"><div class="stats"><div class="stat">نقد معك<b>620,000</b></div><div class="stat">حد النقد<b>1,000,000</b></div><div class="stat">رواجع معك<b>3</b></div><div class="stat">متأخر<b>0</b></div></div><div class="row"><div>تسليم النقد للمحاسب<small>اعرض الرمز عند الفرع</small></div></div><div class="btn">بدء تسوية اليوم</div><div class="row"><div>تسوية أمس<small>780,000 دينار</small></div><span class="tag g">مقبولة</span></div></div><div class="nav"><span class="">مهامي</span><span class="">استلام</span><span class="on">عهدتي</span><span class="">حسابي</span></div></div></figure>
 <figure><figcaption>أجوري</figcaption><div class="phone"><div class="top">حسابي</div><div class="body"><div class="stats"><div class="stat">هذا الأسبوع<b>212,000</b></div><div class="stat">طلبات مسلمة<b>141</b></div></div><div class="row"><div>عقدي وأجرة الطلب<small>اطلع عليه</small></div></div><div class="row"><div>الإبلاغ عن حادث<small></small></div></div><div class="row"><div>مزامنة الآن<small>آخر مزامنة قبل دقيقة</small></div></div><div class="row"><div>سلة المحذوفات<small></small></div></div></div><div class="nav"><span class="">مهامي</span><span class="">استلام</span><span class="">عهدتي</span><span class="on">حسابي</span></div></div></figure>
 </div>
-<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}h1,.sub{display:none}.grid{display:block}
-figure{display:none;position:absolute;top:8px;left:50%;margin:0 0 0 -160px;transform-origin:top center}figure.cur{display:block}figcaption{display:none}
-.bar{position:fixed;bottom:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#0b1f5c;color:#fff;font:700 14px sans-serif;direction:rtl}
-.bar button{background:#c9a227;color:#0b1f5c;border:0;border-radius:12px;padding:10px 18px;font:700 14px sans-serif}</style>
-<div class="bar"><button id="n">التالي ‹</button><span id="c"></span><button id="p">› السابق</button></div>
-<script>var f=[].slice.call(document.querySelectorAll('figure')),i=0;
-function fit(){var s=Math.min(innerWidth/330,(innerHeight-72)/672);f.forEach(function(x){x.style.transform='scale('+s+')'})}
-function show(k){i=(k+f.length)%f.length;f.forEach(function(x,j){x.classList.toggle('cur',j==i)});document.getElementById('c').textContent=f[i].querySelector('figcaption').textContent+'  '+(i+1)+'/'+f.length}
-document.getElementById('n').onclick=function(){show(i+1)};document.getElementById('p').onclick=function(){show(i-1)};
-var x0;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)show(i+(d<0?1:-1))});
-addEventListener('resize',fit);fit();show(0);</script></body></html>
+<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#f8fafc}h1,.sub,figcaption{display:none}.grid{display:block}
+figure{display:none;position:fixed;top:0;left:0;margin:0;width:320px}figure.cur{display:block}
+.phone{width:100%!important;height:100%!important;border:0!important;border-radius:0!important}
+.top,.mhead{padding-top:34px!important}.btn,.row,.tile,.wide,.nav span,.circ,.trio b,.field{cursor:pointer}
+.btn:active,.row:active,.tile:active,.wide:active{opacity:.7}</style>
+<script>
+var f=[].slice.call(document.querySelectorAll('figure')),cap=f.map(function(x){return x.querySelector('figcaption').textContent.trim()}),hist=[],cur=-1;
+var A={'القائمة':'القائمة','الرئيسية':'الرئيسية','البحث':'البحث','الفواتير':'الفواتير','+':'طلب جديد','جميع الطلبات':'جميع الطلبات','حسابي':'محفظة التاجر','الطلبات السالبة':'الطلبات السالبة','مخزن':'مخزن الإرجاعات','الطلبات المسجلة':'الطلبات المسجلة','مندوب التسليم':'جميع الطلبات','الطلبات المكتملة':'جميع الطلبات','تحليل البيانات':'تحليل البيانات','ادارة الزبائن':'إدارة الزبائن','الزبائن':'إدارة الزبائن','تقييم الزبائن':'تقييم الزبون','الاحصائيات':'الإحصائيات','المزيد':'الإحصائيات','دخول':1,'الدخول بالبصمة':1,'مهامي':'مهام اليوم','استلام':'الاستلام من التجار','عهدتي':'العهدة','مسح طلب':'مسح الاستلام','تم التسليم':'إثبات التسليم','تأجيل':'سبب عدم التسليم','راجع':'سبب عدم التسليم','جزئي':'تسليم جزئي','ابدأ':'مسح الاستلام','بدء تسوية اليوم':'العهدة','المخزن':'المخزن','الرحلات':'رحلة جديدة','الرواجع':'الرواجع','استلام بالمسح':'استلام وفرز','توزيع على مندوب':'توزيع على مندوب','اليوم':'لوحة اليوم','الطلبات':'الطلبات','الحسابات':'الحسابات','التجار':'التجار','المناديب':'المناديب','خدمة العملاء':'خدمة العملاء','الفروع والأسعار':'الفروع والأسعار','الموظفون والصلاحيات':'الموظفون والصلاحيات','تسوية المناديب':'تسوية المناديب','أنا موجود':'تأكيد الموعد','غيّر الموعد':'تأكيد الموعد','إرسال':'بعد التسليم','أرسل رمز الدخول':1,'طلب سحب':'طلب سحب','طلباتي':'طلباتي','سلة المحذوفات':null};
+function idx(t){t=t.replace(/[^؀-ۿa-zA-Z+]/g,' ').replace(/\s+/g,' ').trim();if(!t)return -1;
+ var m=-1,best=0;Object.keys(A).forEach(function(k){if(t.indexOf(k)==0||t==k){if(k.length>best&&A[k]!==null){best=k.length;m=A[k]}}});
+ if(m===1)return 1;if(typeof m=='string')return cap.findIndex(function(c){return c==m||c.indexOf(m)>=0});
+ return cap.findIndex(function(c){return t.length>3&&c.indexOf(t)>=0})}
+function fit(){var z=innerWidth/320;f.forEach(function(x){x.style.zoom=z;x.style.height=(innerHeight/z)+'px'})}
+function go(k,back){if(k<0||k==cur)return;if(!back)hist.push(cur);cur=k;f.forEach(function(x,j){x.classList.toggle('cur',j==cur)})}
+function back(){if(hist.length){go(hist.pop(),true);return true}return false}
+document.addEventListener('click',function(e){var el=e.target.closest('.nav span,.tile,.row,.btn,.wide,.trio b,.circ,.hello,.field');if(!el)return;
+ var t=el.classList.contains('plus')||el.querySelector&&el.querySelector('.plus')?'+':el.textContent;var k=idx(t);if(k>=0)go(k)});
+addEventListener('resize',fit);fit();go(0,true);
+</script></body></html>
